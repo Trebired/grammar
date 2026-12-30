@@ -4,6 +4,13 @@ All notable changes to `@trebired/grammar` will be documented here.
 
 This project follows semantic versioning once published.
 
+## Unreleased
+- Added sentences: `sentence(kind, slots, language)` fills a configured pattern with words, declining Czech nouns and their determiners (`this`, `your`, `none`, `its`, or `bare` for none) to the case, gender and number the pattern asks for, picking verb forms, joining lists, vocalizing prepositions and capitalizing the first letter. `note(key, language)` returns a configured note, and a `note` slot adds one to a sentence.
+- Added `@trebired/grammar/config` with `defineConfig`, `noun`, `phrase`, `verb`, `loadGrammarConfig` and `installGrammarConfig`. It reads `.trebired/grammar/config.ts`, applies `presets.use` through `@trebired/utils`, and logs an error for every pattern, note or word that misses a language.
+- Added `sentences`, `notes`, `words` and `listLocales` to `configureGrammar()`. Registered sentences live on `globalThis`, so every copy of the package shares them, and the browser can read them from a `data-trebired-grammar` JSON script (`grammarConfigJson()`).
+- Czech nouns can carry undeclined `prefix` and `suffix` text, and a noun that has only one number in a language keeps that number and its agreement.
+- Added the `locale` option to `formatList()`.
+
 ## 0.2.2
 
 - Raised the dependency ranges to the current releases: `@trebired/logger-adapter` to `^0.8.2`, `@trebired/utils` to `^0.9.7`.

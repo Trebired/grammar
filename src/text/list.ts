@@ -17,7 +17,7 @@ function formatList(items: unknown, language?: unknown, options: ListOptions = {
   .filter(Boolean);
   const ListFormat = listFormatConstructor();
   if (!ListFormat) return values.join(", ");
-  return new ListFormat(normalizeGrammarLanguage(language), {
+  return new ListFormat(options.locale || normalizeGrammarLanguage(language), {
       style: options.style || "long",
       type: options.type ||"conjunction",
   }).format(values);

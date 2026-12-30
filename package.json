@@ -9,7 +9,7 @@
   },
   "name": "@trebired/grammar",
   "version": "0.2.2",
-  "description": "Czech and English grammar for interface text: personal-name declension in every case, plural-aware counts, ordinals, lists and articles.",
+  "description": "Czech and English grammar for interface text: personal-name declension in every case, plural-aware counts, ordinals, lists, articles and sentences from configured patterns.",
   "type": "module",
   "private": false,
   "license": "MIT",
@@ -23,6 +23,10 @@
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
+    },
+    "./config": {
+      "import": "./dist/config/index.js",
+      "types": "./dist/config/index.d.ts"
     }
   },
   "files": [

@@ -40,7 +40,59 @@ type GrammarNames = {
   masculine?: string[];
 };
 
-type GrammarConfig = {
+type NounGender = "ma" | "mi" | "f" | "n";
+
+type SentenceDeterminer = "bare" | "its" | "none" | "this" | "your";
+
+type VerbForm = "base" | "imperative" | "infinitive" | "third";
+
+type LanguageText = Partial<Record<GrammarLanguage, string>>;
+
+type EnglishWord = {
+  base?: string;
+  one?: string;
+  other?: string;
+  third?: string;
+};
+
+type CzechWord = {
+  gender?: NounGender;
+  imperative?: string;
+  infinitive?: string;
+  one?: string;
+  other?: string;
+  prefix?: string;
+  suffix?: string;
+  third?: string;
+};
+
+type SentenceWord = {
+  cs?: CzechWord;
+  en?: EnglishWord;
+};
+
+type SentenceConfig = {
+  listLocales?: LanguageText;
+  notes?: Record<string, LanguageText>;
+  sentences?: Record<string, LanguageText>;
+  words?: Record<string, SentenceWord>;
+};
+
+type SentenceText = { text: string };
+
+type SentenceWordRef = {
+  det?: SentenceDeterminer;
+  plural?: boolean;
+  word: string;
+};
+
+type SentenceItem = string | SentenceText | SentenceWordRef;
+
+type SentenceSlot = SentenceItem | SentenceItem[] | boolean | null | undefined;
+
+type SentenceSlots = Record<string, SentenceSlot>;
+
+type GrammarConfig = SentenceConfig& {
   logger?: LoggerAdapterLogger | null;
   loggerAdapter?: LoggerAdapterWriter | null;
   names?: GrammarNames;
@@ -73,6 +125,7 @@ type CountOptions = {
 };
 
 type ListOptions = {
+  locale?: string;
   style?: "long" | "short" | "narrow";
   type?: "conjunction" | "disjunction" | "unit";
 };
@@ -80,19 +133,32 @@ type ListOptions = {
 export type {
   CaseForms,
   CountOptions,
+  CzechWord,
   DeclineOptions,
+  EnglishWord,
   Gender,
   GrammarCase,
   GrammarConfig,
   GrammarLanguage,
   GrammarNames,
+  LanguageText,
   ListOptions,
   NameInput,
   NameOverrides,
   NameParts,
+  NounGender,
   ParsedName,
   PluralCategory,
   PluralForms,
   PossessedGender,
   PossessiveOptions,
+  SentenceConfig,
+  SentenceDeterminer,
+  SentenceItem,
+  SentenceSlot,
+  SentenceSlots,
+  SentenceText,
+  SentenceWord,
+  SentenceWordRef,
+  VerbForm,
 };

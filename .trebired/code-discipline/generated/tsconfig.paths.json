@@ -22,6 +22,9 @@
       "#5th2c1bwpdci": [
         "../../../src/names/cs/masculine.ts"
       ],
+      "#7o3m480bpjc4": [
+        "../../../src/config/words.ts"
+      ],
       "#8201fn22eun6": [
         "../../../scripts/verify/fixtures/names.mjs"
       ],
@@ -58,8 +61,14 @@
       "#kqa3lhnmysb6": [
         "../../../scripts/verify/grammar.mjs"
       ],
+      "#m639wr0f0bn9": [
+        "../../../src/sentences/lookup.ts"
+      ],
       "#ml0qtbq1umai": [
         "../../../src/language.ts"
+      ],
+      "#mlwr5tvnpwwz": [
+        "../../../src/sentences/pattern.ts"
       ],
       "#mnw3m773bziq": [
         "../../../src/names/possessive.ts"
@@ -73,8 +82,14 @@
       "#okuzxmk83rkx": [
         "../../../src/names/cs/given.ts"
       ],
+      "#r9r2bnd3ea3f": [
+        "../../../scripts/verify/fixtures/sentences.mjs"
+      ],
       "#rfp6qxcisk76": [
         "../../../src/index.ts"
+      ],
+      "#t06bzwq7rf6p": [
+        "../../../src/config/index.ts"
       ],
       "#tjj39enz9ib6": [
         "../../../src/text/preposition.ts"
@@ -85,6 +100,12 @@
       "#uh68nk0njxz4": [
         "../../../src/pipes.ts"
       ],
+      "#v1aeuk0n67de": [
+        "../../../src/sentences/store.ts"
+      ],
+      "#vglrxfk7hb4d": [
+        "../../../src/sentences/determiners.ts"
+      ],
       "#w8bbo8bxkmvd": [
         "../../../src/names/parse.ts"
       ],
@@ -93,6 +114,9 @@
       ],
       "#xhhcohv6n5i1": [
         "../../../scripts/prepare-dist.mjs"
+      ],
+      "#y9l5jnhhqg9p": [
+        "../../../src/sentences/sentence.ts"
       ],
       "#z7v1h0dohnb0": [
         "../../../src/names/word.ts"

@@ -4,11 +4,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { resolveLogger } from "@package/logger-adapter";
 import { CZECH_FULL_NAMES, CZECH_WORDS, GENDERS, POSSESSIVES } from "./fixtures/names.mjs";
+import { SENTENCE_CONFIG, SENTENCES } from "./fixtures/sentences.mjs";
 import { ARTICLES, CATEGORIES, COUNTS, LISTS, ORDINALS, PIPES, PREPOSITIONS } from "./fixtures/text.mjs";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const organizationCodes = [116, 114, 101, 98, 105, 114, 101, 100];
 const grammar = await import(`@${String.fromCharCode(...organizationCodes)}/grammar`);
+const grammarConfig = await import(`@${String.fromCharCode(...organizationCodes)}/grammar/config`);
 const DECLINED_CASES = ["genitive", "dative", "accusative", "vocative", "locative", "instrumental"];
 const log = resolveLogger({ source: "@trebired/grammar" });
 const failures = [];
@@ -90,6 +92,7 @@ async function collectJs(dir) {
 async function verifyBrowserSafe() {
   const builtins = new Set(builtinModules.flatMap((name) => [name, `node:${name}`]));
   for (const file of await collectJs(path.join(rootDir, "dist"))) {
+    if (file.split(path.sep).includes("config")) continue;
     const source = await fs.readFile(file, "utf8");
     for (const match of source.matchAll(/from\s+["']([^"']+)["']/gu)) {
       check(builtins.has(match[1]), false, `${path.relative(rootDir, file)} imports ${match[1]}`);
@@ -113,6 +116,20 @@ function verifyConfiguration() {
   check(events.some((event) => event.level === "warn" && /unknown pipe/u.test(event.message)), true, "unknown pipe is logged");
 }
 
+function verifySentences() {
+  const events = [];
+  grammar.configureGrammar({ ...SENTENCE_CONFIG, logger: {}, loggerAdapter: (_logger, event) => events.push(event) });
+  for (const [kind, slots, language, expected] of SENTENCES) {
+    check(grammar.sentence(kind, slots, language), expected, `sentence ${kind} ${language}`);
+  }
+  check(grammar.note("irreversible", "cs"), "Tuto akci nelze vrátit.", "shared note");
+  check(grammarConfig.phrase("nový|nového", "SSH", "klíč|klíče"), "nový SSH klíč|nového SSH klíče", "phrase joins forms");
+  check(grammar.sentence("nope", {}, "en"), "", "unknown sentence");
+  check(grammar.sentence("empty", { items: "ghost" }, "en"), "No ghost yet.", "unknown word keeps its key");
+  check(events.some((event) => event.level === "warn" && /unknown word/u.test(event.message)), true, "unknown word is logged");
+  check(grammar.grammarConfigJson().includes("\\u003c") || !grammar.grammarConfigJson().includes("<"), true, "config json escapes markup");
+}
+
 async function main() {
   verifyCzechWords();
   verifyCzechFullNames();
@@ -121,6 +138,7 @@ async function main() {
   verifyText();
   await verifyBrowserSafe();
   verifyConfiguration();
+  verifySentences();
   if (failures.length) {
     log.error("verify.grammar", `${failures.length} grammar check(s) failed`, { failures });
     process.exit(1);
