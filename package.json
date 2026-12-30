@@ -8,7 +8,7 @@
     }
   },
   "name": "@trebired/grammar",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Czech and English grammar for interface text: personal-name declension in every case, plural-aware counts, ordinals, lists, articles and sentences from configured patterns.",
   "type": "module",
   "private": false,
